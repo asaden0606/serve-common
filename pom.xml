@@ -9,6 +9,7 @@
 	<name>serve-common</name>
 	<modules>
 		<module>serve-common-core</module>
+		<module>serve-common-doma</module>
 	</modules>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
