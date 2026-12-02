@@ -25,7 +25,14 @@ public enum CommonErrors implements ErrorCode {
     SEND_MAIL("メールの送信に失敗しました"),
     ENCODING("エンコーディングできませんでした"),
     ENCRYPTED("暗号化できませんでした"),
-    DECRYPTED("復号化できませんでした");
+    DECRYPTED("復号化できませんでした"),
+    FILE_OPEN("ファイルが開けませんでした"),
+    FILE_NOT_FOUND("ファイルが見つかりませんでした"),
+    FILE_READ("ファイルが読み込めませんでした"),
+    FILE_WRITE("ファイルが書き込みできませんでした"),
+    STREAM_READ("ストリームが読み込めませんでした"),
+    STREAM_WRITE("ストリームが書き込みできませんでした"),
+    STREAM_CLOSE("ストリームを閉じられませんでした");
 
     private final String msg;
 
