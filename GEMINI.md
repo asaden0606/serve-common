@@ -39,8 +39,9 @@
 ## 4. アーキテクチャとコード作成ルール
 
 - **モジュール構成**:
-  - `serve-common-core`: Pure Java + Gson + Servlet API（Doma 非依存汎用ユーティリティ・型変換・DB結果ラッパー）
-  - （将来拡張）`serve-common-jaxrs`: Jakarta REST / Jersey 共通フィルター・例外マッパー・パラメータ変換基盤
+  - `serve-common-core`: Pure Java + Gson + Servlet API（Doma 非依存汎用ユーティリティ・型変換・DB結果ラッパー・HTTP/Excel/Mail/CSV基盤）
+  - `serve-common-doma`: Doma ベース共通ドメイン（`auth`・`bbs`・`news`）の Entity / Spec / DAO / Service
+  - `serve-common-api`: Jakarta REST / Jersey 共通フィルター・ガード（`@LoginGuard`/`@AdminGuard`/`@Transactional`/`@VoidTo200`）・例外マッパー・パラメータ変換・基底コントローラ基盤
 - **実装規約**:
   - Stream / 外部リソースは `try-with-resources` で確実にクローズする。
   - ラッパー型比較は `Objects.equals`、業務例外不要の純粋ユーティリティは標準例外または null 安全返却を徹底する。
