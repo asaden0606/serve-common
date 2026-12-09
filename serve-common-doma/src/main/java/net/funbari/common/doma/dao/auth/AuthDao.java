@@ -41,10 +41,6 @@ public interface AuthDao {
 
     @Update(include = { "isAdmin" })
     int updateIsAdmin(AuthUserEntity users);
-    
-    @Update(include = {"remaingTime"})
-    int updateRemaingTime(AuthUserEntity users);
-
 
     @Update(include = { "passwordHash" })
     int updatePassword(AuthUserEntity users);

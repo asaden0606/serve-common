@@ -1,7 +1,5 @@
 package net.funbari.common.doma.entity.auth;
 
-import java.time.LocalDateTime;
-
 import org.seasar.doma.Column;
 import org.seasar.doma.Entity;
 import org.seasar.doma.Id;
@@ -25,32 +23,7 @@ public class AuthUserEntity {
     
     @Column(name = "is_admin")
     private Boolean isAdmin;
-    
-    @Column(name = "is_normal")
-    private Boolean isNormal;
-    
-    @Column(name = "expire_time")
-    private LocalDateTime expireTime;
-    
-    @Column(name = "remaing_time")
-    private Integer remaingTime;
 
-
-    public Integer getRemaingTime() {
-		return remaingTime;
-	}
-
-	public void setRemaingTime(Integer remaingTime) {
-		this.remaingTime = remaingTime;
-	}
-
-	public Boolean getIsNormal() {
-		return isNormal;
-	}
-
-	public void setIsNormal(Boolean isNormal) {
-		this.isNormal = isNormal;
-	}
 
 	public Boolean getIsAdmin() {
 		return isAdmin;
@@ -91,14 +64,6 @@ public class AuthUserEntity {
 
 	public void setUserName(String userName) {
 		this.userName = userName;
-	}
-
-	public LocalDateTime getExpireTime() {
-		return expireTime;
-	}
-
-	public void setExpireTime(LocalDateTime expireTime) {
-		this.expireTime = expireTime;
 	}
 }
 

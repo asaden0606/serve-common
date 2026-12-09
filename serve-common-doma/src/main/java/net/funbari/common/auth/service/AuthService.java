@@ -96,15 +96,6 @@ public class AuthService {
         }
     }
 
-    public void validateUser(AuthUserEntity users) {
-        if (!this.checkExpireDate(users)) {
-            throw new BusinessException(CommonErrors.EXPIRE_DATE);
-        }
-        if (users.getRemaingTime() != null && !this.checkRemaingTime(users)) {
-            throw new BusinessException(CommonErrors.OVER_LOGIN_COUNT);
-        }
-    }
-
     public AuthUserEntity findUserBySessionId(String sessionId) {
         var history = this.historyDao.selectBySessionId(sessionId);
         if (history == null) {
@@ -115,7 +106,6 @@ public class AuthService {
         if (user == null) {
             throw new BusinessException(CommonErrors.OBJECT_NOT_FOUND, "ユーザー");
         }
-        validateUser(user);
         return user;
     }
 
@@ -197,7 +187,6 @@ public class AuthService {
         users.setUserName(userName);
         users.setPasswordHash(hash);
         users.setEmail(email);
-        users.setIsNormal(true);
         users.setIsAdmin(false);
 
         if (0 < this.authDao.countEmailFromUser(email)) {
@@ -354,16 +343,10 @@ public class AuthService {
         if (!this.checkPassword(users, passwordHash)) {
             throw new BusinessException(CommonErrors.LOGIN);
         }
-        this.validateUser(users);
     }
 
     public LoginResponse login(AuthUserEntity users, String hash) {
         canLogin(users, hash);
-
-        if (users.getRemaingTime() != null) {
-            users.setRemaingTime(users.getRemaingTime() - 1);
-            authDao.updateRemaingTime(users);
-        }
 
         String sessionId = UUID.randomUUID().toString();
         LocalDateTime expireDate = LocalDateTime.now().plusMonths(TOKEN_EXPIRE_MONTHS);
@@ -408,22 +391,6 @@ public class AuthService {
         return MessageDigest.isEqual(
                 hash.getBytes(StandardCharsets.UTF_8),
                 user.getPasswordHash().getBytes(StandardCharsets.UTF_8));
-    }
-
-    public boolean checkExpireDate(AuthUserEntity user) {
-        var dateTime = user.getExpireTime();
-        if (dateTime == null) {
-            return true;
-        }
-        return LocalDateTime.now().compareTo(dateTime) < 0;
-    }
-
-    public boolean checkRemaingTime(AuthUserEntity user) {
-        var remaingTime = user.getRemaingTime();
-        if (remaingTime == null) {
-            return true;
-        }
-        return 0 <= remaingTime;
     }
 
     public void deleteUser(int userId) {
@@ -471,24 +438,6 @@ public class AuthService {
         }
     }
 
-    public void addGuest(int expireDays, Integer remaingTime) {
-        var password = generateSecureAlphanumeric(20);
-        var hash = this.createPasswordHash(password, settings.getSalt());
-        var users = new AuthUserEntity();
-        users.setUserId(authDao.nextUserId());
-        users.setUserName("Guest");
-        users.setPasswordHash(hash);
-        users.setEmail(null);
-        users.setIsAdmin(false);
-        users.setIsNormal(false);
-        users.setExpireTime(LocalDateTime.now().plusDays(expireDays));
-        users.setRemaingTime(remaingTime);
-
-        if (authDao.insert(users) != 1) {
-            throw new BusinessException(CommonErrors.SQL_INSERT, "ユーザー情報");
-        }
-    }
-
     public void addUser(String password, String userName, String email, boolean isAdmin) {
         var hash = this.createPasswordHash(password, settings.getSalt());
         var users = new AuthUserEntity();
@@ -496,7 +445,6 @@ public class AuthService {
         users.setUserName(userName);
         users.setPasswordHash(hash);
         users.setEmail(email);
-        users.setIsNormal(true);
         users.setIsAdmin(isAdmin);
 
         if (authDao.insert(users) != 1) {
