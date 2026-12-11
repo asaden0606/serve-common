@@ -15,6 +15,8 @@ import java.util.UUID;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.glassfish.jersey.media.multipart.FormDataContentDisposition;
 
 import io.jsonwebtoken.Claims;
@@ -26,6 +28,7 @@ import net.funbari.common.doma.entity.auth.AuthUserEntity;
 import net.funbari.common.exceptions.BusinessException;
 
 public class ServletService {
+    private static final Logger log = LogManager.getLogger(ServletService.class);
     private final AuthService authService;
     private final byte[] tokenSecretBytes;
     private final String clientUrl;
@@ -98,7 +101,8 @@ public class ServletService {
             if (localHost != null && !localHost.isLoopbackAddress()) {
                 return localHost.getHostAddress();
             }
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            log.warn("Failed to resolve local IP address, falling back to 127.0.0.1", ex);
         }
         return "127.0.0.1";
     }
