@@ -14,3 +14,8 @@
 
 - [**ノウハウ集トップ (`トラブルシューティング・運用ノウハウ/README.md`)**](./トラブルシューティング・運用ノウハウ/README.md)
   - [01_ビルド・パッケージ連携ノウハウ.md](./トラブルシューティング・運用ノウハウ/01_ビルド・パッケージ連携ノウハウ.md): UTF-8 BOMなし保存規約、`maven-shade-plugin` 同梱注意
+
+## 3. ルール・AIスキル
+
+- [**`GEMINI.md`**](../../GEMINI.md): Antigravity 向けプロジェクト運用・開発ルール（正本）
+- [**`.agents/skills/`**](../../.agents/skills/): オンデマンド実行スキル（`/test`, `/review-light`, `/review-full`, `/create-md`, `/implement-md`, `/save`, `/view-token`, `/refresh-md`, `/refresh-skill`）
