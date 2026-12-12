@@ -52,7 +52,7 @@ public class EzExcelService implements Closeable {
         } catch (FileNotFoundException ex) {
             throw new BusinessException(CommonErrors.FILE_NOT_FOUND, ex);
         } catch (IOException ex) {
-            throw new BusinessException(CommonErrors.FILE_READ, ex);
+            throw new BusinessException(CommonErrors.FILE_WRITE, ex);
         }
     }
 
@@ -62,7 +62,7 @@ public class EzExcelService implements Closeable {
             var currentSheet = workBook.getSheetAt(0);
             return new EzExcelService(workBook, currentSheet);
         } catch (IOException ex) {
-            throw new BusinessException(CommonErrors.FILE_READ, ex);
+            throw new BusinessException(CommonErrors.FILE_WRITE, ex);
         }
     }
 
@@ -207,7 +207,7 @@ public class EzExcelService implements Closeable {
         } catch (FileNotFoundException ex) {
             throw new BusinessException(CommonErrors.FILE_NOT_FOUND, ex);
         } catch (IOException ex) {
-            throw new BusinessException(CommonErrors.FILE_READ, ex);
+            throw new BusinessException(CommonErrors.FILE_WRITE, ex);
         }
     }
 
