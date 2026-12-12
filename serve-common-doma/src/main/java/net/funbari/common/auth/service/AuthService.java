@@ -204,6 +204,7 @@ public class AuthService {
 
         var result = new SignupCreate2Json();
         result.setHash(hash);
+        users.setPasswordHash(null);
         result.setUsers(users);
         return result;
     }
@@ -211,7 +212,7 @@ public class AuthService {
     public String createPasswordHash(String password, String salt) {
         try {
             var digest = MessageDigest.getInstance("SHA-256");
-            var bytes = digest.digest((salt + password + settings.getPepper()).getBytes());
+            var bytes = digest.digest((salt + password + settings.getPepper()).getBytes(StandardCharsets.UTF_8));
             var sb = new StringBuilder();
             for (var d : bytes) {
                 sb.append(String.format("%02X", d));

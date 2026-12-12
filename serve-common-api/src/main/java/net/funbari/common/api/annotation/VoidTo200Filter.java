@@ -7,6 +7,7 @@ import jakarta.ws.rs.container.ContainerResponseContext;
 import jakarta.ws.rs.container.ContainerResponseFilter;
 import jakarta.ws.rs.ext.Provider;
 
+@VoidTo200
 @Provider
 public class VoidTo200Filter implements ContainerResponseFilter {
 

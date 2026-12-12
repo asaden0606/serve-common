@@ -10,12 +10,28 @@ public class ServletUtils {
 		return result;
 	}
 
+	private static String escapeHtmlAttribute(String value) {
+		if (value == null) {
+			return "";
+		}
+		return value
+				.replace("&", "&amp;")
+				.replace("<", "&lt;")
+				.replace(">", "&gt;")
+				.replace("\"", "&quot;")
+				.replace("'", "&#39;");
+	}
+
 	public static String getParamterMap(Map<String, String[]> inMaps) {
 		var builder = new StringBuilder();
 		for (var entry : inMaps.entrySet()) {
+			var values = entry.getValue();
+			if (values == null || values.length == 0) {
+				continue;
+			}
 			var hidden = "<input type='hidden' name='$NAME' value='$VALUE'/>";
-			hidden = hidden.replace("$NAME", entry.getKey());
-			hidden = hidden.replace("$VALUE", entry.getValue()[0]);
+			hidden = hidden.replace("$NAME", escapeHtmlAttribute(entry.getKey()));
+			hidden = hidden.replace("$VALUE", escapeHtmlAttribute(values[0]));
 			builder.append(hidden);
 		}
 

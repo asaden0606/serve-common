@@ -8,6 +8,8 @@ import jakarta.ws.rs.Path;
 import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.Context;
+import net.funbari.common.constant.CommonErrors;
+import net.funbari.common.exceptions.BusinessException;
 import jakarta.ws.rs.core.MediaType;
 
 import net.funbari.common.api.annotation.LoginGuard;
@@ -66,7 +68,10 @@ public abstract class BaseNewsController {
             @QueryParam("cronId") int cronId,
             @Context HttpServletRequest request) {
         var cron = service.getDetailCron(cronId);
-        this.servletService.requireOwnerOrAdmin(request, cron != null ? cron.getUserId() : null, "Newsクローン削除権限がありません");
+        if (cron == null) {
+            throw new BusinessException(CommonErrors.OBJECT_NOT_FOUND, "Newsクローン");
+        }
+        this.servletService.requireOwnerOrAdmin(request, cron.getUserId(), "Newsクローン削除権限がありません");
         service.deleteCron(cronId);
     }
 
@@ -79,7 +84,10 @@ public abstract class BaseNewsController {
             @QueryParam("cronVal") String cronVal,
             @Context HttpServletRequest request) {
         var cron = service.getDetailCron(cronId);
-        var user = this.servletService.requireOwnerOrAdmin(request, cron != null ? cron.getUserId() : null, "Newsクローン編集権限がありません");
+        if (cron == null) {
+            throw new BusinessException(CommonErrors.OBJECT_NOT_FOUND, "Newsクローン");
+        }
+        var user = this.servletService.requireOwnerOrAdmin(request, cron.getUserId(), "Newsクローン編集権限がありません");
         this.service.editCron(cronId, cronName, cronType, cronVal, user.getUserId());
     }
 

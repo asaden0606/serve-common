@@ -55,6 +55,10 @@ public abstract class BaseAuthController {
     @POST
     @Path("/login")
     public LoginResponse login(LoginRequest req) {
+        if (req == null || req.email() == null || req.email().isBlank()
+                || req.password() == null || req.password().isEmpty()) {
+            throw new BusinessException(CommonErrors.INVALID_DATA, "メールアドレスとパスワードを入力してください");
+        }
         var hash = this.authService.createPasswordHash(req.password());
         var users = this.authService.selectLoginUserByEmail(req.email());
         return this.authService.login(users, hash);

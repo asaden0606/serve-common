@@ -2,7 +2,9 @@ package net.funbari.common.api.annotation;
 
 import java.io.IOException;
 
+import jakarta.annotation.Priority;
 import jakarta.inject.Inject;
+import jakarta.ws.rs.Priorities;
 import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.core.Response;
@@ -12,6 +14,7 @@ import net.funbari.common.auth.service.AuthService;
 
 @Provider
 @LoginGuard
+@Priority(Priorities.AUTHENTICATION)
 public class LoginGuardProvider implements ContainerRequestFilter {
 
     private final AuthService authService;

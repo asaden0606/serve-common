@@ -136,9 +136,9 @@ public abstract class BaseBBSController {
 
         var realPath = request.getServletContext().getRealPath("/");
 
-        var file1Text = resolveAttachFile(realPath, file1, overrideFile1Stream, overrideFile1Detail);
-        var file2Text = resolveAttachFile(realPath, file2, overrideFile2Stream, overrideFile2Detail);
-        var file3Text = resolveAttachFile(realPath, file3, overrideFile3Stream, overrideFile3Detail);
+        var file1Text = resolveAttachFile(realPath, detail.getAttachFile1(), file1, overrideFile1Stream, overrideFile1Detail);
+        var file2Text = resolveAttachFile(realPath, detail.getAttachFile2(), file2, overrideFile2Stream, overrideFile2Detail);
+        var file3Text = resolveAttachFile(realPath, detail.getAttachFile3(), file3, overrideFile3Stream, overrideFile3Detail);
 
         return service.editThread(threadId, text, file1Text, file2Text, file3Text);
     }
@@ -226,20 +226,26 @@ public abstract class BaseBBSController {
 
         var realPath = request.getServletContext().getRealPath("/");
 
-        var attachFile1 = resolveAttachFile(realPath, file1, overrideFile1Stream, overrideFile1Detail);
-        var attachFile2 = resolveAttachFile(realPath, file2, overrideFile2Stream, overrideFile2Detail);
-        var attachFile3 = resolveAttachFile(realPath, file3, overrideFile3Stream, overrideFile3Detail);
+        var attachFile1 = resolveAttachFile(realPath, resp.getAttachFile1(), file1, overrideFile1Stream, overrideFile1Detail);
+        var attachFile2 = resolveAttachFile(realPath, resp.getAttachFile2(), file2, overrideFile2Stream, overrideFile2Detail);
+        var attachFile3 = resolveAttachFile(realPath, resp.getAttachFile3(), file3, overrideFile3Stream, overrideFile3Detail);
 
         return this.service.editResponse(threadId, responseNo, text, attachFile1, attachFile2, attachFile3);
     }
 
-    private String resolveAttachFile(String realPath, String originalFile, InputStream stream, FormDataContentDisposition detail) throws IOException {
+    private String resolveAttachFile(String realPath, String dbOriginalFile, String requestedFile, InputStream stream, FormDataContentDisposition detail) throws IOException {
         if (detail == null || detail.getFileName() == null || detail.getFileName().isEmpty()) {
-            return originalFile;
+            if (requestedFile == null || requestedFile.isBlank()) {
+                if (dbOriginalFile != null && !dbOriginalFile.isBlank()) {
+                    servletService.deleteFile(realPath, dbOriginalFile);
+                }
+                return null;
+            }
+            return dbOriginalFile;
         }
         String newFile = servletService.writeStreamFile(realPath, stream, detail);
-        if (newFile != null && originalFile != null && !originalFile.isBlank() && !originalFile.equals(newFile)) {
-            servletService.deleteFile(realPath, originalFile);
+        if (newFile != null && dbOriginalFile != null && !dbOriginalFile.isBlank() && !dbOriginalFile.equals(newFile)) {
+            servletService.deleteFile(realPath, dbOriginalFile);
         }
         return newFile;
     }
