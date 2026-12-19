@@ -23,6 +23,9 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.6.1</version>
+				<configuration>
+					<argLine>-da:nu.validator...</argLine>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
@@ -67,6 +70,11 @@
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi-ooxml</artifactId>
 			<version>5.4.1</version>
+		</dependency>
+		<dependency>
+			<groupId>nu.validator</groupId>
+			<artifactId>htmlparser</artifactId>
+			<version>1.4.16</version>
 		</dependency>
 		<dependency>
 			<groupId>junit</groupId>
