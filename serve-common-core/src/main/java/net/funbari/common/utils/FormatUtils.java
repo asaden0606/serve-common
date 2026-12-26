@@ -114,26 +114,26 @@ public class FormatUtils {
         }
     }
 
-    public static Long dutty2Long(String inText) {
+    public static Long dirty2Long(String inText) {
         try {
-            DuttyParser parser = new DuttyParser(inText);
+            DirtyParser parser = new DirtyParser(inText);
             return parser.toLong();
         } catch (Exception ex) {
             return null;
         }
     }
 
-    public static Integer dutty2Int(String inText) {
+    public static Integer dirty2Int(String inText) {
         try {
-            var parser = new DuttyParser(inText);
+            var parser = new DirtyParser(inText);
             return parser.toInteger();
         } catch (Exception ex) {
             return null;
         }
     }
 
-    public static Float dutty2Float(String inText) {
-        DuttyParser parser = new DuttyParser(inText);
+    public static Float dirty2Float(String inText) {
+        DirtyParser parser = new DirtyParser(inText);
         try {
             Float doubleResult = parser.toFloat();
             if (doubleResult != null) {
@@ -146,8 +146,8 @@ public class FormatUtils {
         }
     }
 
-    public static Double dutty2Double(String inText) {
-        var parser = new DuttyParser(inText);
+    public static Double dirty2Double(String inText) {
+        var parser = new DirtyParser(inText);
         var doubleResult = parser.toDouble();
         if (doubleResult != null) {
             return doubleResult;
@@ -241,19 +241,19 @@ public class FormatUtils {
     }
 }
 
-class DuttyParser {
+class DirtyParser {
     private String mBaseText;
     private long result;
 
     public static Pattern FLOAT_REGEX = Pattern.compile("([-]?[\\d]*\\.\\d*)");
     public static Pattern NUMERIC_REGEX = Pattern.compile("([-]?[\\d]+)");
 
-    public DuttyParser(String inBaseText) {
+    public DirtyParser(String inBaseText) {
         mBaseText = inBaseText;
         result = 1;
     }
 
-    public void cleanDutty() {
+    public void cleanDirty() {
         mBaseText = mBaseText.replace(",", "");
 
         if (mBaseText.contains("兆")) {
@@ -286,7 +286,7 @@ class DuttyParser {
         if (FormatUtils.isNull(mBaseText)) {
             return null;
         }
-        cleanDutty();
+        cleanDirty();
         Matcher match = FLOAT_REGEX.matcher(mBaseText);
         if (!match.find()) {
             return null;
@@ -299,7 +299,7 @@ class DuttyParser {
         if (FormatUtils.isNull(mBaseText)) {
             return null;
         }
-        cleanDutty();
+        cleanDirty();
         Matcher match = FLOAT_REGEX.matcher(mBaseText);
         if (!match.find()) {
             return null;
@@ -312,7 +312,7 @@ class DuttyParser {
         if (FormatUtils.isNull(mBaseText)) {
             return null;
         }
-        cleanDutty();
+        cleanDirty();
         Matcher match = NUMERIC_REGEX.matcher(mBaseText);
         if (!match.find()) {
             return null;
@@ -325,7 +325,7 @@ class DuttyParser {
         if (FormatUtils.isNull(mBaseText)) {
             return null;
         }
-        cleanDutty();
+        cleanDirty();
         Matcher match = NUMERIC_REGEX.matcher(mBaseText);
         if (!match.find()) {
             return null;

@@ -17,10 +17,10 @@ public class FormatUtilsTest {
     }
 
     @Test
-    public void dutty2Long_parsesJapaneseUnits() {
-        assertEquals(Long.valueOf(1_200_000_000L), FormatUtils.dutty2Long("12億"));
-        assertEquals(Long.valueOf(350_000L), FormatUtils.dutty2Long("35万"));
-        assertNull(FormatUtils.dutty2Long("---"));
+    public void dirty2Long_parsesJapaneseUnits() {
+        assertEquals(Long.valueOf(1_200_000_000L), FormatUtils.dirty2Long("12億"));
+        assertEquals(Long.valueOf(350_000L), FormatUtils.dirty2Long("35万"));
+        assertNull(FormatUtils.dirty2Long("---"));
     }
 
     @Test
