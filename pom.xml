@@ -14,5 +14,7 @@
 	</modules>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<kotlin.version>2.3.20</kotlin.version>
+		<kotlin.compiler.jvmTarget>25</kotlin.compiler.jvmTarget>
 	</properties>
 </project>
