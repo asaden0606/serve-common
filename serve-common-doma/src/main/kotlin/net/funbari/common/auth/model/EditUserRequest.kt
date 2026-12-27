@@ -1,3 +1,11 @@
 package net.funbari.common.auth.model
 
-data class EditUserRequest(val userId: Int, val userName: String?, val email: String?, val isAdmin: Boolean)
+import com.fasterxml.jackson.annotation.JsonCreator
+import com.fasterxml.jackson.annotation.JsonProperty
+
+data class EditUserRequest @JsonCreator constructor(
+    @param:JsonProperty("userId") val userId: Int,
+    @param:JsonProperty("userName") val userName: String?,
+    @param:JsonProperty("email") val email: String?,
+    @param:JsonProperty("isAdmin") @get:JsonProperty("isAdmin") val isAdmin: Boolean
+)

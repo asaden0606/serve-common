@@ -1,3 +1,8 @@
 package net.funbari.common.auth.model
 
-data class DeleteUserRequest(val deletedUserId: Int)
+import com.fasterxml.jackson.annotation.JsonCreator
+import com.fasterxml.jackson.annotation.JsonProperty
+
+data class DeleteUserRequest @JsonCreator constructor(
+    @param:JsonProperty("deletedUserId") val deletedUserId: Int
+)
