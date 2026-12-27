@@ -62,8 +62,9 @@ open class AuthService(
         if (history.logoutDate != null) {
             throw BusinessException(CommonErrors.ALREADY_LOGOUT)
         }
-        if (history.loginDate != null &&
-            history.loginDate.plusMonths(TOKEN_EXPIRE_MONTHS.toLong()).isBefore(LocalDateTime.now())
+        val loginDate = history.loginDate
+        if (loginDate != null &&
+            loginDate.plusMonths(TOKEN_EXPIRE_MONTHS.toLong()).isBefore(LocalDateTime.now())
         ) {
             throw BusinessException(CommonErrors.EXPIRE_DATE, "セッションの有効期限が切れています")
         }
@@ -73,7 +74,8 @@ open class AuthService(
         val history = this.historyDao.selectBySessionId(sessionId)
             ?: throw BusinessException(CommonErrors.OBJECT_NOT_FOUND, "履歴")
         validateLoginHistory(history)
-        return this.findUserUserId(history.userId)
+        val userId = history.userId ?: throw BusinessException(CommonErrors.OBJECT_NOT_FOUND, "ユーザー")
+        return this.findUserUserId(userId)
     }
 
     open fun validateToken(authHeader: String?): HasSessionResponse {
@@ -130,7 +132,8 @@ open class AuthService(
         if (java.lang.Boolean.TRUE != signup.enabled) {
             throw BusinessException(CommonErrors.INVALIDATE_KEY)
         }
-        if (signup.createdAt == null || signup.createdAt.plusDays(1).isBefore(LocalDateTime.now())) {
+        val createdAt = signup.createdAt
+        if (createdAt == null || createdAt.plusDays(1).isBefore(LocalDateTime.now())) {
             throw BusinessException(CommonErrors.EXPIRE_DATE)
         }
         return signup
@@ -138,7 +141,7 @@ open class AuthService(
 
     open fun logout(sessionId: String?) {
         val history = AuthLoginHistoryEntity()
-        history.sessionId = sessionId
+        history.sessionId = sessionId ?: ""
         history.logoutDate = LocalDateTime.now()
         this.historyDao.updateLogoutDate(history)
     }
@@ -161,7 +164,7 @@ open class AuthService(
             throw BusinessException(CommonErrors.SQL_INSERT, "ユーザー")
         }
 
-        signup.signupKey = key
+        signup.signupKey = key ?: ""
         signup.enabled = false
         if (this.authDao.updateDisableSignup(signup) != 1) {
             throw BusinessException(CommonErrors.SQL_UPDATE, "Signup")
@@ -198,7 +201,7 @@ open class AuthService(
             throw BusinessException(CommonErrors.SQL_UPDATE, "ユーザー")
         }
 
-        resetPassword.resetKey = key
+        resetPassword.resetKey = key ?: ""
         resetPassword.enabled = false
         if (this.authDao.updateDisableReset(resetPassword) != 1) {
             throw BusinessException(CommonErrors.SQL_UPDATE, "リセット情報")
@@ -246,7 +249,8 @@ open class AuthService(
         if (java.lang.Boolean.TRUE != resetPassword.enabled) {
             throw BusinessException(CommonErrors.INVALIDATE_KEY)
         }
-        if (resetPassword.createdAt == null || resetPassword.createdAt.plusDays(1).isBefore(LocalDateTime.now())) {
+        val createdAt = resetPassword.createdAt
+        if (createdAt == null || createdAt.plusDays(1).isBefore(LocalDateTime.now())) {
             throw BusinessException(CommonErrors.EXPIRE_DATE)
         }
         return resetPassword
@@ -311,7 +315,7 @@ open class AuthService(
             .compact()
 
         val history = AuthLoginHistoryEntity()
-        history.sessionId = sessionId
+        history.sessionId = sessionId ?: ""
         history.userId = users.userId
         history.loginDate = LocalDateTime.now()
         this.historyDao.insert(history)

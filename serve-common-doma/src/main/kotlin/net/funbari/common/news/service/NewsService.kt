@@ -84,7 +84,7 @@ open class NewsService(
             result.add(addCron)
 
             if (i == 0) {
-                addCron.articles = dao.selectArticles(newsCron.newsCronId, options).toMutableList()
+                addCron.articles = dao.selectArticles(newsCron.newsCronId ?: 0, options).toMutableList()
             }
             i++
         }
@@ -98,10 +98,10 @@ open class NewsService(
         }
         val addCron = NewsCronEntity()
         addCron.newsCronId = cronDao.nextId()
-        addCron.cronName = cronName
-        addCron.cronType = cronType
-        addCron.cronVal = cronVal
-        addCron.userId = user.userId
+        addCron.cronName = cronName ?: ""
+        addCron.cronType = cronType ?: ""
+        addCron.cronVal = cronVal ?: ""
+        addCron.userId = user.userId ?: 0
 
         if (cronDao.insert(addCron) != 1) {
             throw BusinessException(CommonErrors.SQL_INSERT, "Newsクローン")
@@ -117,9 +117,9 @@ open class NewsService(
     open fun editCron(cronId: Int, cronName: String?, cronType: String?, cronVal: String?, userId: Int) {
         val cron = NewsCronEntity()
         cron.newsCronId = cronId
-        cron.cronName = cronName
-        cron.cronType = cronType
-        cron.cronVal = cronVal
+        cron.cronName = cronName ?: ""
+        cron.cronType = cronType ?: ""
+        cron.cronVal = cronVal ?: ""
         cron.userId = userId
 
         if (cronDao.update(cron) == 0) {
@@ -132,7 +132,7 @@ open class NewsService(
             throw BusinessException(CommonErrors.INVALID_DATA, "user or source")
         }
         val addFavorite = NewsFavoriteEntity()
-        addFavorite.userId = user.userId
+        addFavorite.userId = user.userId ?: 0
         addFavorite.source = source
         if (this.favoriteDao.insert(addFavorite) != 1) {
             throw BusinessException(CommonErrors.SQL_INSERT, "お気に入り")
@@ -144,7 +144,7 @@ open class NewsService(
             throw BusinessException(CommonErrors.INVALID_DATA, "user or source")
         }
         val deleteFavorite = NewsFavoriteEntity()
-        deleteFavorite.userId = user.userId
+        deleteFavorite.userId = user.userId ?: 0
         deleteFavorite.source = source
         if (this.favoriteDao.delete(deleteFavorite) != 1) {
             throw BusinessException(CommonErrors.SQL_DELETE, "お気に入り")

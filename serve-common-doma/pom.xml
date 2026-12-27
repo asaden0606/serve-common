@@ -24,6 +24,30 @@
 				<version>${kotlin.version}</version>
 				<executions>
 					<execution>
+						<id>kapt</id>
+						<phase>generate-sources</phase>
+						<goals>
+							<goal>kapt</goal>
+						</goals>
+						<configuration>
+							<sourceDirs>
+								<sourceDir>${project.basedir}/src/main/kotlin</sourceDir>
+								<sourceDir>${project.basedir}/src/main/java</sourceDir>
+							</sourceDirs>
+							<annotationProcessorArgs>
+								<annotationProcessorArg>doma.resources.dir=${project.basedir}/src/main/resources</annotationProcessorArg>
+								<annotationProcessorArg>doma.debug=true</annotationProcessorArg>
+							</annotationProcessorArgs>
+							<annotationProcessorPaths>
+								<annotationProcessorPath>
+									<groupId>org.seasar.doma</groupId>
+									<artifactId>doma-processor</artifactId>
+									<version>${doma.version}</version>
+								</annotationProcessorPath>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
 						<id>compile</id>
 						<goals>
 							<goal>compile</goal>
@@ -57,17 +81,6 @@
 				<version>3.14.0</version>
 				<configuration>
 					<release>25</release>
-					<compilerArgs>
-						<arg>-Adoma.resources.dir=${project.basedir}/src/main/resources</arg>
-						<arg>-Adoma.debug=true</arg>
-					</compilerArgs>
-					<annotationProcessorPaths>
-						<path>
-							<groupId>org.seasar.doma</groupId>
-							<artifactId>doma-processor</artifactId>
-							<version>${doma.version}</version>
-						</path>
-					</annotationProcessorPaths>
 				</configuration>
 				<executions>
 					<execution>
@@ -130,7 +143,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.seasar.doma</groupId>
-			<artifactId>doma-core</artifactId>
+			<artifactId>doma-kotlin</artifactId>
 			<version>${doma.version}</version>
 		</dependency>
 		<dependency>

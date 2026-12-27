@@ -82,7 +82,8 @@ abstract class BaseNewsController protected constructor(
         val cron = service.getDetailCron(cronId)
             ?: throw BusinessException(CommonErrors.OBJECT_NOT_FOUND, "Newsクローン")
         val user = this.servletService.requireOwnerOrAdmin(request, cron.userId, "Newsクローン編集権限がありません")
-        this.service.editCron(cronId, cronName, cronType, cronVal, user.userId)
+        val userId = user.userId ?: throw BusinessException(CommonErrors.OBJECT_NOT_FOUND, "ユーザー")
+        this.service.editCron(cronId, cronName, cronType, cronVal, userId)
     }
 
     @POST

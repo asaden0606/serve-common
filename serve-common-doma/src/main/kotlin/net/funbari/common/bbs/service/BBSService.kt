@@ -142,7 +142,7 @@ open class BBSService(
         for (resp in bbsResponseDao.selectResponses(threadId)) {
             val deleteResp = BBSResponseEntity()
             deleteResp.threadId = threadId
-            deleteResp.responseNo = resp.responseNo
+            deleteResp.responseNo = resp.responseNo ?: 0
             bbsResponseDao.delete(deleteResp)
         }
         val thread = BBSThreadEntity()
