@@ -3,6 +3,7 @@ package net.funbari.common.api.annotation
 import net.funbari.common.auth.model.DeleteUserRequest
 import net.funbari.common.auth.model.EditPasswordRequest
 import net.funbari.common.auth.model.EditUserRequest
+import net.funbari.common.auth.model.HasSessionResponse
 import net.funbari.common.auth.model.LoginRequest
 import net.funbari.common.auth.model.ResetPasswordRequest
 import net.funbari.common.auth.model.SignupRequest
@@ -74,5 +75,12 @@ class AuthRequestDeserializationTest {
             DeleteUserRequest::class.java
         )
         assertEquals(42, req.deletedUserId)
+    }
+
+    @Test
+    fun serializeHasSessionResponseUsesJavaBeansLoginProperty() {
+        val resp = HasSessionResponse().apply { isLogin = true }
+        val json = mapper.writeValueAsString(resp)
+        assertTrue("Expected JavaBeans 'login' property in JSON: $json", json.contains(""""login":true"""))
     }
 }
