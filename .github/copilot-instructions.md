@@ -6,9 +6,10 @@
 - チャットやドキュメントで LaTeX/KaTeX 数式（`$...$` 等）を使用せず、矢印は `→` / `⇒` を使う。
 
 ## ライブラリ設計原則
-- 本プロジェクトは Java 25 / Maven マルチモジュールによる汎用基盤ライブラリ（`jp.dip.funbarisoft:serve-common-*`）であり、`ku29` 等から利用される。
+- 本プロジェクトは **Kotlin 2.3.20 (`jvmTarget=25`) / Java 25** / Maven マルチモジュールによる汎用基盤ライブラリ（`jp.dip.funbarisoft:serve-common-*`）であり、`ku29` 等から利用される（Java ソース 0 件 / Kotlin 103 件）。
+- `<dependencyManagement>` で `jackson-bom:2.19.1`・`kotlin-reflect:${kotlin.version}` を統一済み。
 - 業務ドメイン（株式分析・特定DBテーブル等）への依存を持ち込まない。
-- `.java` ファイルは **UTF-8（BOM なし）** で保存する。
+- `.kt` / `.java` ファイルは **UTF-8（BOM なし）** で保存する。
 - `net.funbari.common.*` の公開クラス・メソッドシグネチャを変更する際は、利用側（`ku29` 等）との互換性を確認する。
 
 ## ビルド・検証

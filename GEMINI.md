@@ -27,7 +27,7 @@
 
 ## 3. 開発環境・ビルド・テスト手順
 
-- **基盤環境**: Java 25 (Temurin LTS)、Maven 3.9.x 厳守。文字コードは **UTF-8（BOM なし）** を徹底する（`.java` 先頭の `\ufeff` 混入厳禁）。
+- **基盤環境**: **Kotlin 2.3.20 (`jvmTarget=25`)** / Java 25 (Temurin LTS)、Maven 3.9.x 厳守（全3モジュール Kotlin 移行済み、Java ソース 0 件 / Kotlin 103 件）。`<dependencyManagement>` で `jackson-bom:2.19.1`・`kotlin-reflect:${kotlin.version}` を統一済み。文字コードは **UTF-8（BOM なし）** を徹底する（`.kt` / `.java` 先頭の `\ufeff` 混入厳禁）。
 - **ビルド & ローカル配備**:
   - `mvn -f C:\github\serve-common\pom.xml test install`
   - 本ライブラリを更新した際は、必ず `mvn install` でローカル Maven リポジトリへ配備し、利用側（`ku29` の `.\doc\AI用ツール\build_all.bat` 等）のビルド・テスト通過を確認する。
@@ -43,9 +43,9 @@
   - `serve-common-doma`: Doma ベース共通ドメイン（`auth`・`bbs`・`news`）の Entity / Spec / DAO / Service
   - `serve-common-api`: Jakarta REST / Jersey 共通フィルター・ガード（`@LoginGuard`/`@AdminGuard`/`@Transactional`/`@VoidTo200`）・例外マッパー・パラメータ変換・基底コントローラ基盤
 - **実装規約**:
-  - Stream / 外部リソースは `try-with-resources` で確実にクローズする。
+  - Stream / 外部リソースは `use {}`（Kotlin） / `try-with-resources`（Java）で確実にクローズする。
   - ラッパー型比較は `Objects.equals`、業務例外不要の純粋ユーティリティは標準例外または null 安全返却を徹底する。
-  - 新設・変更した機能には JUnit 単体テストを必ず追加し、例外検証は `assertThrows` を使用する。
+  - 新設・変更した機能には JUnit 5 単体テストを必ず追加し、例外検証は `assertThrows` を使用する。
 
 ---
 
